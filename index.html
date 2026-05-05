@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Dolly ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+        }
+
+        /* screens */
+        .screen {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .screen.active {
+            display: flex;
+            animation: fade 1s;
+        }
+
+        .screen {
+            position: relative;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: scale(0.95)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes';
+            font-size: 2.6rem;
+        }
+
+        p {
+            opacity: .9;
+            margin-top: 10px
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 28px;
+            border-radius: 25px;
+            border: none;
+            background: #ff4b91;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.1)
+        }
+
+        /* hearts */
+        .heart {
+            position: absolute;
+            animation: float 4s linear forwards;
+            color: #ff4b91;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(-500px);
+                opacity: 0
+            }
+        }
+
+        /* image */
+        .main-img {
+            width: 80%;
+            max-width: 260px;
+            border-radius: 20px;
+            margin: 15px 0;
+        }
+
+        /* gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        /* cake */
+        .cake {
+            font-size: 90px;
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.2)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        .glow {
+            text-shadow: 0 0 10px #ff4b91, 0 0 20px #ff4b91;
+        }
+
+        .big {
+            font-size: 2rem;
+            margin-top: 20px;
+        }
+
+        /* LOVE NOTE */
+        .love-note {
+            max-width: 500px;
+            margin-top: 15px;
+            line-height: 1.6;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body onclick="createHeart(event)">
+
+    <audio id="music" loop>
+        <source src="assets/song/Dil.mp4">
+    </audio>
+
+    <audio id="bdaySong">
+        <source src="assets/song/birthday.mp3">
+    </audio>
+
+    <!-- 1 -->
+    <section class="screen active">
+        <h1>Hey Dolly 💖</h1>
+        <p id="type1"></p>
+        <button onclick="next()">Open 💌</button>
+    </section>
+
+    <!-- 2 -->
+    <section class="screen">
+        <h1>Our Beginning ❤️</h1>
+        <img src="assets/pixx/sath.jpeg" class="main-img" onerror="this.src='https://via.placeholder.com/250'">
+        <p>That day... changed everything in my life</p>
+        <button onclick="next()">Next</button>
+    </section>
+
+    <!-- 3 -->
+    <section class="screen">
+        <h1>Why I Love You 💕</h1>
+        <p id="type2"></p>
+
+        <!-- 💖 LOVE PARAGRAPH -->
+        <p class="love-note">
+            You are not just someone special to me... you are my peace and my happiness.
+            Every moment with you feels like a beautiful dream I never want to wake up from.
+            Your smile lights up my darkest days, and your presence makes everything feel right.
+            I don't just love you... I love the way you make my world complete. ❤️
+        </p>
+
+        <button onclick="next()">Next</button>
+    </section>
+
+    <!-- 4 -->
+    <section class="screen">
+        <h1>Our Memories 📸</h1>
+        <div class="gallery">
+            <img id="img1" src="assets/pixx/1.jpeg">
+            <img id="img2" src="assets/pixx/2.jpeg">
+            <img id="img3" src="assets/pixx/3.jpeg">
+            <img id="img4" src="assets/pixx/4.jpeg">
+            <img id="img5" src="assets/pixx/5.jpeg">
+            <img id="img6" src="assets/pixx/6.jpeg">
+        </div>
+        <button onclick="next()">Next</button>
+    </section>
+
+    <!-- 5 -->
+    <section class="screen">
+        <h1 class="glow">🎂 Happy Birthday Dolly 🎉</h1>
+        <p>Tap the cake 🎉</p>
+        <div class="cake" onclick="cutCake()">🎂</div>
+    </section>
+
+    <audio src="assets/song/Dil.mp4"></audio>
+
+    <!-- 6 -->
+    <section class="screen">
+        <h1 class="glow">I Have Something To Ask... 💍</h1>
+        <p class="big">Will you stay with me forever? ❤️</p>
+        <button onclick="showResponse()">YES 💖</button>
+        <button onclick="moveNo(this)">NO 😢</button>
+
+        <p id="responseMsg" class="big"></p>
+    </section>
+
+    <script>
+        let i = 0;
+        let screens = document.querySelectorAll(".screen");
+
+        function next() {
+            screens[i].classList.remove("active");
+            i++;
+            screens[i].classList.add("active");
+
+            if (i == 1) {
+                let music = document.getElementById("music");
+                music.volume = 0.5;
+                music.play();
+            }
+
+            if (i == 2) {
+                typeText("type2", "Your smile 😊 Your voice 🎶 Your care 💖 Your everything ❤️");
+            }
+        }
+
+        // typing
+        function typeText(id, text) {
+            let el = document.getElementById(id);
+            el.innerHTML = "";
+            let index = 0;
+
+            let interval = setInterval(() => {
+                el.innerHTML += text[index];
+                index++;
+                if (index >= text.length) clearInterval(interval);
+            }, 50);
+        }
+
+        // first text
+        typeText("type1", "I made something special... just for you ❤️");
+
+        // hearts
+        function createHeart(e) {
+            let heart = document.createElement("div");
+            heart.innerHTML = "❤️";
+            heart.className = "heart";
+            heart.style.left = e.clientX + "px";
+            heart.style.top = e.clientY + "px";
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // 🎂 cake cut with smooth transition
+        function cutCake() {
+            let music = document.getElementById("music");
+            let bday = document.getElementById("bdaySong");
+
+            let fade = setInterval(() => {
+                if (music.volume > 0.05) {
+                    music.volume -= 0.05;
+                } else {
+                    clearInterval(fade);
+                    music.pause();
+                    bday.play();
+                }
+            }, 200);
+
+            next();
+        }
+        function showResponse() {
+            document.getElementById("responseMsg").innerHTML = "I knew it 😍❤️";
+        }
+
+        // NO button runs away 😄
+        function moveNo(btn) {
+            btn.style.position = "absolute";
+            btn.style.top = Math.random() * 80 + "%";
+            btn.style.left = Math.random() * 80 + "%";
+        }
+
+        document.addEventListener("click", () => {
+            document.getElementById("music").play();
+        }, { once: true });
+    </script>
+
+</body>
+
+</html>
